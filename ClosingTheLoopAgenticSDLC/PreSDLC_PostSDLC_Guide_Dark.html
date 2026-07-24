@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing the Loop — Pre-SDLC &amp; Post-SDLC Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cambria&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#121212; --bg2:#1A1A1A; --panel:#1E1E1E; --panel2:#232323;
+    --bd:#3A3A3A; --bd2:#4A4A4A;
+    --accent:#E0994D; --accent-dk:#C97C1E; --accent-dim:#4A3418;
+    --tx:#F2F2F2; --tm:#C7C7C7; --td:#9A9A9A;
+    --sh:0 2px 10px rgba(0,0,0,.45);
+    --code-bg:#0D0D0D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;font-size:15px;line-height:1.75}
+
+  .hero{padding:60px 44px 46px;background:linear-gradient(160deg,#161616 0%,#1E1E1E 60%,#161616 100%);
+    border-bottom:1px solid var(--bd);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-120px;right:-100px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(224,153,77,.10) 0%,transparent 65%);pointer-events:none}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.16em;
+    text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--accent)}
+  .hero h1{font-family:'Cambria',serif;font-size:clamp(28px,4.6vw,46px);font-weight:700;line-height:1.15;
+    margin-bottom:16px;position:relative;z-index:1;color:var(--tx)}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p{color:var(--tm);font-size:16px;max-width:760px;margin-bottom:22px;position:relative;z-index:1}
+  .htags{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+  .htag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:5px 13px;border-radius:20px;
+    border:1px solid var(--bd2);background:var(--panel2);color:var(--tm)}
+
+  .nav{background:#161616;border-bottom:1px solid var(--bd);padding:0 44px;display:flex;
+    overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:15px 15px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--td);
+    text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s;margin-bottom:-1px}
+  .nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 44px 110px}
+  .sec{margin-bottom:58px;scroll-margin-top:64px}
+  .sec-hdr{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px}
+  .sec-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;font-size:24px;flex-shrink:0;box-shadow:var(--sh);background:var(--accent-dim);
+    border:1px solid rgba(224,153,77,.35)}
+  .sec-title{font-family:'Cambria',serif;font-size:23px;font-weight:700;color:var(--tx)}
+  .sec-sub{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--td);margin-top:5px}
+
+  h3.sub{font-family:'Cambria',serif;font-size:17px;font-weight:700;color:var(--accent);margin:26px 0 12px}
+  h4.subsub{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--tx);margin:18px 0 8px}
+
+  p{color:var(--tm);margin-bottom:14px}
+  strong{color:var(--tx)}
+  ul.bl{padding-left:20px;margin-bottom:16px}
+  ul.bl li{margin-bottom:9px;color:var(--tm)}
+  ul.bl li strong{color:var(--tx)}
+  ol.steps{padding-left:20px;margin-bottom:16px}
+  ol.steps li{margin-bottom:10px;color:var(--tm)}
+
+  pre{background:var(--code-bg);border:1px solid var(--bd);border-radius:8px;padding:18px 20px;
+    overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;
+    margin:14px 0;color:#D8D8D8}
+  code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(224,153,77,.12);
+    border:1px solid rgba(224,153,77,.28);border-radius:4px;padding:2px 7px;color:var(--accent)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0 20px;background:var(--panel);
+    border-radius:10px;overflow:hidden;box-shadow:var(--sh)}
+  th{padding:12px 15px;background:#2A2A2A;color:var(--tx);font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;text-align:left;border-bottom:1px solid var(--bd2)}
+  td{padding:12px 15px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--tm)}
+  td strong{color:var(--tx)}
+  tr:last-child td{border-bottom:none} tr:hover td{background:#242424}
+
+  .alert{border-radius:10px;padding:16px 20px;margin:16px 0;font-size:13.5px;display:flex;gap:12px;align-items:flex-start;
+    background:var(--accent-dim);border:1px solid rgba(224,153,77,.35)}
+  .alert strong{color:var(--accent);font-weight:700}
+  .alert p{color:var(--tm);margin:0}
+  .al-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+
+  .verdict{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    padding:3px 10px;border-radius:5px;letter-spacing:.04em}
+  .v-healthy{background:rgba(60,160,90,.18);color:#6FCF8E;border:1px solid rgba(60,160,90,.4)}
+  .v-watch{background:rgba(224,153,77,.18);color:var(--accent);border:1px solid rgba(224,153,77,.4)}
+  .v-risk{background:rgba(200,60,60,.18);color:#E27575;border:1px solid rgba(200,60,60,.4)}
+
+  hr{border:none;border-top:1px solid var(--bd);margin:40px 0}
+
+  .final{background:linear-gradient(160deg,#1A1A1A,#212121);border:1px solid var(--bd2);border-radius:14px;padding:30px;margin-top:10px}
+  .final-title{font-family:'Cambria',serif;font-size:18px;font-weight:700;margin-bottom:16px;color:var(--accent)}
+  .tagline{font-family:'Cambria',serif;font-size:13px;font-style:italic;color:var(--td);margin-top:18px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Agentic SDLC · Extension Guide</div>
+  <h1>Closing the Loop: <span class="hl">Pre-SDLC Intake &amp; Post-SDLC Impact</span></h1>
+  <p>A step-by-step guide for any team member — no AI, automation, or agent background needed. Extends the Agentic SDLC Playbook with the stage before engineering starts and the stage after it ships.</p>
+  <div class="htags">
+    <span class="htag">Pre-SDLC Intake Agent</span>
+    <span class="htag">Post-SDLC Release Intelligence</span>
+    <span class="htag">Beginner → Pro</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#orient">Before You Start</a>
+  <a href="#pre-sdlc">Part A · Pre-SDLC</a>
+  <a href="#post-sdlc">Part B · Post-SDLC</a>
+  <a href="#loop">Part C · The Full Loop</a>
+  <a href="#quickref">Quick Reference</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══ ORIENTATION ═══ -->
+<section class="sec" id="orient">
+  <div class="sec-hdr">
+    <div class="sec-icon">🧭</div>
+    <div>
+      <div class="sec-title">Before You Start — Two New Words, Plain English</div>
+      <div class="sec-sub">No prior AI or agent knowledge assumed</div>
+    </div>
+  </div>
+  <ul class="bl">
+    <li><strong>"Agent"</strong> — a piece of software that reads information, makes a decision, and takes an action on its own, the way a very fast, very literal assistant would. It still has limits, and it still checks with a human at key moments.</li>
+    <li><strong>"Epic"</strong> — a structured write-up of a piece of work: what's needed, why, and roughly how big it is. It's the standard "input document" the engineering pipeline runs with.</li>
+  </ul>
+  <table>
+    <tr><th>Stage</th><th>Plain-English question it answers</th><th>When it runs</th></tr>
+    <tr><td><strong>Pre-SDLC Intake</strong></td><td>"Someone wants something built — what exactly, and is it worth doing?"</td><td>Before any engineering work starts</td></tr>
+    <tr><td>(existing) SDLC Orchestrator, Night Agent, Self-Prompting</td><td>"Okay, build it, test it, ship it."</td><td>Covered in the companion Agentic SDLC Playbook</td></tr>
+    <tr><td><strong>Post-SDLC Impact</strong></td><td>"Now that it's live — did it work, did it break anything, did it make money?"</td><td>After deployment</td></tr>
+  </table>
+  <div class="alert"><span class="al-ico">🔗</span><div><strong>How this connects:</strong> <p>Pre-SDLC hands off a completed, approved Epic into Gate 1 (Story Approval) of the existing SDLC Orchestrator. Post-SDLC picks up right after Gate 4 (Production Deploy) finishes. Nothing about the existing four gates changes — this guide only adds a checkpoint before the first and a checkpoint after the last.</p></div></div>
+</section>
+
+<hr>
+
+<!-- ═══ PART A ═══ -->
+<section class="sec" id="pre-sdlc">
+  <div class="sec-hdr">
+    <div class="sec-icon">📥</div>
+    <div>
+      <div class="sec-title">Part A — Pre-SDLC: Turning a Request Into a Ready Epic</div>
+      <div class="sec-sub">From messy customer ask to structured, prioritized Epic</div>
+    </div>
+  </div>
+
+  <h3 class="sub">A.1 The Problem This Solves</h3>
+  <p>Requests for new features or fixes arrive from everywhere — a customer email, a sales call note, a support ticket, a comment in a review, a stakeholder's hallway conversation. They arrive in every shape and level of detail. Before any of that can become engineering work, someone has to turn it into a clear, sized, prioritized write-up. Today that translation work is manual, inconsistent, and easy to lose track of.</p>
+
+  <h3 class="sub">A.2 What the Intake Agent Does</h3>
+  <p>The Intake Agent is the first stop for any incoming request. It reads the raw request, asks clarifying questions if something important is missing, and drafts a structured Epic — in the same format the engineering pipeline already expects.</p>
+  <h4 class="subsub">Where requests come from</h4>
+  <ul class="bl">
+    <li>Customer support tickets and bug reports</li>
+    <li>Sales or Customer Success call notes and account escalations</li>
+    <li>Product feedback forms and in-app surveys</li>
+    <li>Direct stakeholder or internal team requests</li>
+  </ul>
+  <h4 class="subsub">What it produces</h4>
+  <ul class="bl">
+    <li>A plain-language summary of the request</li>
+    <li>Who is asking and why it matters (business justification)</li>
+    <li>A first-pass priority (based on customer impact, revenue tie-in, and urgency)</li>
+    <li>Open questions the requester still needs to answer, if any</li>
+    <li>A rough size estimate, once enough detail exists to make one</li>
+  </ul>
+
+  <h3 class="sub">A.3 Beginner — Submitting Your First Request</h3>
+  <ol class="steps">
+    <li>Submit the request in plain language, wherever your team already tracks incoming asks (a form, a ticket, an email inbox the agent monitors) — write it the way you'd explain it to a colleague, no special format required.</li>
+    <li>The Intake Agent reads it and, if anything critical is missing (who is this for, how urgent, what does success look like), it replies with 1–3 specific questions.</li>
+    <li>Once answered, it drafts the Epic and posts it for review.</li>
+    <li>A human reviewer checks the draft at the <strong>Intake Review</strong> checkpoint — confirms priority, adjusts scope, and approves.</li>
+    <li>Approved Epics move automatically into Gate 1 (Story Approval) of the existing SDLC Orchestrator — no manual re-entry required.</li>
+  </ol>
+  <pre><span style="color:#7A7A7A"># Example raw request (as submitted):</span>
+"Customers keep asking why they can't export their order history to CSV.
+ Support gets ~15 tickets a month about it."
+
+<span style="color:#7A7A7A"># Intake Agent follow-up question:</span>
+"Should the export include order status and refund history, or just
+ completed orders? This changes the estimate significantly."</pre>
+
+  <h3 class="sub">A.4 The Intake Review Checkpoint</h3>
+  <table>
+    <tr><th>What's being approved</th><th>Who approves</th><th>Typical time</th></tr>
+    <tr><td>That the drafted Epic accurately reflects the request and is worth doing now</td><td>Product owner or team lead</td><td>5–10 minutes per request</td></tr>
+  </table>
+  <div class="alert"><span class="al-ico">👤</span><div><strong>Why a human still reviews this:</strong> <p>The agent is good at structuring and clarifying — it is not the right judge of business priority. A person who understands the current roadmap and customer relationships makes the final call on what gets built and when.</p></div></div>
+
+  <h3 class="sub">A.5 Pro Tips</h3>
+  <ul class="bl">
+    <li>Maintain a small set of Epic templates (bug fix, small feature, integration, compliance) — the agent picks the closest match, which speeds up drafting and keeps format consistent.</li>
+    <li>Batch intake: if requests are piling up, review drafts in a weekly batch rather than one at a time — the agent queues them in priority order.</li>
+    <li>Link repeat requests: if three support tickets describe the same problem, the agent should flag them as one Epic candidate, not three separate ones — check the dedup summary before approving.</li>
+    <li>Feed Code Archaeology findings in: if a CodeFixes/ finding from the companion playbook overlaps with an incoming request, the agent should surface that link so the Epic accounts for the known issue.</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ═══ PART B ═══ -->
+<section class="sec" id="post-sdlc">
+  <div class="sec-hdr">
+    <div class="sec-icon">📊</div>
+    <div>
+      <div class="sec-title">Part B — Post-SDLC: Turning a Release Into Measured Impact</div>
+      <div class="sec-sub">From "it shipped" to "here's what actually happened"</div>
+    </div>
+  </div>
+
+  <h3 class="sub">B.1 The Problem This Solves</h3>
+  <p>Once a feature deploys, it tends to disappear from view. Engineering moves to the next Epic; nobody is dedicated to watching whether the thing that just shipped is actually working, whether it broke something else, or whether it moved any business number at all. Problems surface only when a customer complains loudly enough.</p>
+
+  <h3 class="sub">B.2 What the Release Intelligence Agent Does</h3>
+  <p>Starting right after Gate 4 (Production Deploy), this agent watches the release and produces a plain-language report at a fixed cadence (for example, 24 hours, 7 days, and 30 days post-release).</p>
+  <h4 class="subsub">What gets measured</h4>
+  <table>
+    <tr><th>Category</th><th>Examples</th><th>Why it matters</th></tr>
+    <tr><td>Error &amp; reliability</td><td>Error rate, crash rate, failed transactions, latency changes</td><td>Catches technical regressions before customers escalate them</td></tr>
+    <tr><td>Incidents &amp; disasters</td><td>Outages, data issues, severity-1 events tied to this release</td><td>Answers "did this release break something big?" directly</td></tr>
+    <tr><td>Business KPIs</td><td>Revenue tied to the feature, conversion rate, adoption/usage</td><td>Answers "was this worth building?" with real numbers</td></tr>
+    <tr><td>Customer signal</td><td>Support ticket volume on the topic, satisfaction score movement</td><td>Catches quieter dissatisfaction that doesn't show up as an outage</td></tr>
+  </table>
+
+  <h3 class="sub">B.3 Beginner — Reading Your First Report</h3>
+  <ol class="steps">
+    <li>A report arrives automatically on the fixed schedule (24h / 7d / 30d) — no one has to remember to ask for it.</li>
+    <li>Each report opens with a one-line verdict: <span class="verdict v-healthy">HEALTHY</span>, <span class="verdict v-watch">WATCH</span>, or <span class="verdict v-risk">AT RISK</span>.</li>
+    <li>Below that: the KPI numbers, in plain language, compared to the target set when the Epic was approved back in Part A.</li>
+    <li>If something looks wrong, the report links straight to the relevant error logs or incident ticket — no digging required.</li>
+  </ol>
+  <pre><span style="color:#7A7A7A"># Example report header:</span>
+Release: CSV Order Export  |  Day 7 since deploy
+Verdict: WATCH
+
+- Error rate: 0.2% (target: &lt;0.5%) - within range
+- Adoption: 1,240 exports in 7 days (target: 500) - exceeding target
+- Support tickets mentioning export: 3 new (down from 15/month baseline)
+- 1 open issue: large exports (&gt;10k rows) timing out - flagged to Night Agent</pre>
+
+  <h3 class="sub">B.4 The Release Health Review Checkpoint</h3>
+  <table>
+    <tr><th>Verdict</th><th>What it means</th><th>What happens next</th></tr>
+    <tr><td><span class="verdict v-healthy">HEALTHY</span></td><td>KPIs at or above target, no incidents</td><td>No action — report filed for the record</td></tr>
+    <tr><td><span class="verdict v-watch">WATCH</span></td><td>One or more numbers are borderline, or a minor issue is open</td><td>Team lead reviews; a small fix may route to the Night Agent (companion playbook, Part 3)</td></tr>
+    <tr><td><span class="verdict v-risk">AT RISK</span></td><td>A KPI has missed target badly, or a Severity-1 incident occurred</td><td>Immediate human review; may trigger a rollback or hotfix Epic through Pre-SDLC</td></tr>
+  </table>
+  <div class="alert"><span class="al-ico">🚨</span><div><strong>Disaster handling:</strong> <p>A Severity-1 incident (outage, data loss, security exposure) always triggers an immediate At Risk verdict and pages a human directly — it never waits for the scheduled report cadence.</p></div></div>
+
+  <h3 class="sub">B.5 Pro Tips</h3>
+  <ul class="bl">
+    <li>Set KPI targets when the Epic is first drafted in Part A, not after launch — you need a target to measure against, and it's much harder to agree on one after the fact.</li>
+    <li>Keep the 24h report focused on stability only (errors, incidents) — business KPIs like revenue and adoption need more than a day to mean anything.</li>
+    <li>Route a recurring "Watch" issue into the Night Agent (companion playbook, Part 3) as a labeled <code>ai-fix</code> issue rather than letting it linger across multiple reports.</li>
+    <li>Feed a consistent "At Risk" pattern back into Code Archaeology as a new CodeFixes/ finding — repeated post-release issues in the same area usually mean an underlying design problem, not a string of bad luck.</li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- ═══ PART C ═══ -->
+<section class="sec" id="loop">
+  <div class="sec-hdr">
+    <div class="sec-icon">🔁</div>
+    <div>
+      <div class="sec-title">Part C — The Full Loop</div>
+      <div class="sec-sub">From customer voice to business result, and back again</div>
+    </div>
+  </div>
+  <p>With both stages in place, the system runs as one continuous cycle rather than a one-way pipeline:</p>
+  <pre>1. PRE-SDLC     Customer/business request -&gt; Intake Agent -&gt; drafted Epic -&gt; Intake Review
+2. SDLC          Epic -&gt; Gate 1 Story Approval -&gt; ... -&gt; Gate 4 Production Deploy
+                 (Night Agent + Self-Prompting Agents run inside this stage)
+3. POST-SDLC     Release -&gt; Release Intelligence Agent -&gt; scheduled reports -&gt; Release Health Review
+4. BACK TO PRE-SDLC   At Risk findings and repeat issues become new Epics or CodeFixes entries</pre>
+  <div class="alert"><span class="al-ico">💡</span><div><strong>Why this matters:</strong> <p>Without Part A, engineering builds whatever lands on its desk with no consistent prioritization. Without Part B, nobody finds out whether any of it worked. Together, they close the loop from customer voice to business result and back again.</p></div></div>
+</section>
+
+<hr>
+
+<!-- ═══ QUICK REFERENCE ═══ -->
+<section class="sec" id="quickref">
+  <div class="sec-hdr">
+    <div class="sec-icon">📋</div>
+    <div>
+      <div class="sec-title">Quick Reference Card</div>
+      <div class="sec-sub">The essentials, one screen</div>
+    </div>
+  </div>
+  <h4 class="subsub">Submitting a request (Pre-SDLC)</h4>
+  <p>Write the request in plain language wherever your team tracks incoming asks. Answer the Intake Agent's clarifying questions if it has any. Review and approve the drafted Epic at the Intake Review checkpoint.</p>
+  <h4 class="subsub">Reading a release report (Post-SDLC)</h4>
+  <p>Check the one-line verdict first: Healthy, Watch, or At Risk. Compare KPI numbers to the target set at Epic approval. Escalate At Risk verdicts immediately; route recurring Watch issues to the Night Agent.</p>
+  <h4 class="subsub">Escalation rule of thumb</h4>
+  <ul class="bl">
+    <li>Severity-1 incident → immediate human page, do not wait for the scheduled report</li>
+    <li>Repeated Watch on the same issue → Night Agent (ai-fix label)</li>
+    <li>Consistent At Risk pattern in one area → new Code Archaeology finding</li>
+  </ul>
+</section>
+
+<div class="final">
+  <div class="final-title">🚀 Start Here</div>
+  <p style="color:var(--tm);margin-bottom:0">Next request that comes in — however messy — submit it in plain language and let the Intake Agent ask the follow-up questions.</p>
+  <div class="tagline">Designed by Curiosity. Built by Discipline.</div>
+</div>
+
+</div>
+</body>
+</html>
